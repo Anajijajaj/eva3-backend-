@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetCare - Clínica Veterinaria</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Iconos de Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <style>
+        body { background-color: #f8f9fa; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .navbar { box-shadow: 0 2px 4px rgba(0,0,0,.1); }
+        .hero-section {
+            background: linear-gradient(135deg, #0d6efd 0%, #0dcaf0 100%);
+            color: white;
+            padding: 4rem 2rem;
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 3rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,.1);
+        }
+        .stat-card {
+            border: none;
+            border-radius: 15px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            background: white;
+        }
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .service-card {
+            border: none;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            text-align: center;
+            padding: 1.5rem;
+            height: 100%;
+        }
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #0d6efd;
+        }
+        .btn-custom {
+            border-radius: 25px;
+            padding: 10px 25px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .footer { background-color: #343a40; color: #fff; padding: 2rem 0; margin-top: 4rem; }
+    </style>
+</head>
+<body>
+    
+    <!-- Navbar (Navegación Superior) -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#"><i class="bi bi-heart-pulse-fill text-danger me-2"></i>PetCare</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li>
+                </ul>
+                <div class="d-flex gap-2">
+                    <!-- Botón para el cliente actualizado al Portal Público -->
+                    <a href="/agendar/" class="btn btn-outline-info btn-sm fw-bold">Agendar Cita Pública</a>
+                    <!-- Botón exclusivo para el veterinario/staff -->
+                    <a href="/admin/" class="btn btn-primary btn-sm fw-bold">Ingreso Staff</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Banner Principal (Hero) -->
+    <div class="hero-section text-center">
+        <div class="container">
+            <!-- Alerta de Éxito al Agendar -->
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-success alert-dismissible fade show mb-4 shadow-sm text-start" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <h1 class="display-4 fw-bold mb-3">El mejor cuidado para tu mejor amigo</h1>
+            <p class="lead mb-4">Agenda citas, revisa el historial médico y mantén a tu mascota feliz y saludable con nuestro sistema integral.</p>
+            
+            <!-- Botón Central Actualizado al Portal Público -->
+            <a href="/agendar/" class="btn btn-light btn-lg btn-custom text-primary shadow-sm">
+                <i class="bi bi-calendar-check me-2"></i>Agendar Cita Ahora
+            </a>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Tarjetas de Estadísticas -->
+        <div class="row g-4 mb-5 justify-content-center">
+            <div class="col-md-5">
+                <div class="stat-card p-4 d-flex align-items-center">
+                    <div class="display-4 text-primary me-4"><i class="bi bi-people-fill"></i></div>
+                    <div>
+                        <h6 class="text-muted text-uppercase fw-bold mb-1">Pacientes Atendidos</h6>
+                        <h2 class="fw-bold mb-0">{{ total_mascotas }}</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-5">
+                <div class="stat-card p-4 d-flex align-items-center">
+                    <div class="display-4 text-success me-4"><i class="bi bi-calendar-event-fill"></i></div>
+                    <div>
+                        <h6 class="text-muted text-uppercase fw-bold mb-1">Citas Exitosas</h6>
+                        <h2 class="fw-bold mb-0">{{ total_citas }}</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección de Servicios -->
+        <h3 id="servicios" class="fw-bold text-center mb-4">Nuestros Servicios</h3>
+        <div class="row g-4 mb-5">
+            {% for servicio in servicios %}
+            <div class="col-md-3 col-sm-6">
+                <div class="service-card">
+                    <div class="service-icon">{{ servicio.icono }}</div>
+                    <h5 class="fw-bold">{{ servicio.titulo }}</h5>
+                    <p class="text-muted small mb-0">{{ servicio.desc }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Lista de Recordatorios -->
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-5">
+            <div class="card-header bg-warning text-dark border-bottom-0 py-3">
+                <h5 class="fw-bold mb-0"><i class="bi bi-bell-fill me-2"></i>Avisos y Próximos Recordatorios</h5>
+            </div>
+            <div class="card-body p-0">
+                {% if recordatorios %}
+                    <div class="list-group list-group-flush">
+                        {% for rec in recordatorios %}
+                            <div class="list-group-item d-flex justify-content-between align-items-center p-4">
+                                <div>
+                                    <h6 class="mb-1 fw-bold text-primary">{{ rec.mascota.nombre }}</h6>
+                                    <p class="mb-0 text-muted">{{ rec.descripcion }}</p>
+                                </div>
+                                <span class="badge bg-danger rounded-pill px-3 py-2 fs-6">{{ rec.fecha_programada }}</span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="p-5 text-center text-muted">
+                        <i class="bi bi-check-circle display-4 text-success mb-3"></i>
+                        <p class="lead mb-0">No hay avisos pendientes en este momento. ¡Todo en orden!</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Pie de página -->
+    <footer class="footer text-center">
+        <div class="container">
+            <p class="mb-0">&copy; 2026 PetCare Clínica Veterinaria. Sistema de Gestión Desarrollado en Django.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS (Necesario para cerrar alertas y menú responsive) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
