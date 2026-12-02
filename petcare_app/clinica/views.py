@@ -4,7 +4,7 @@ from django.db.models.deletion import ProtectedError
 from rest_framework import viewsets, permissions, status
 from rest_framework.exceptions import PermissionDenied, ValidationError
 from rest_framework.response import Response
-from .models import Mascota, CitaMedica, Recordatorio, Tutor, Veterinario, FichaClinica
+from .models import Mascota, CitaMedica, Recordatorio, Especialidad, Tutor, Veterinario, FichaClinica
 from .rbac import PetCareRBACPermission, get_user_role
 from .serializers import (
     TutorSerializer,
@@ -12,7 +12,7 @@ from .serializers import (
     VeterinarioSerializer,
     CitaMedicaSerializer,
     FichaClinicaSerializer,
-    RecordatorioSerializer,
+    RecordatorioSerializer, EspecialidadSerializer,
 )
 
 
@@ -159,3 +159,15 @@ def agendar_cita(request):
         messages.success(request, '🐾 ¡Cita agendada con éxito! Te esperamos en la clínica.')
         return redirect('home')
     return render(request, 'agendar.html', {'veterinarios': veterinarios})
+
+
+class EspecialidadViewSet(viewsets.ModelViewSet):
+    queryset = Especialidad.objects.all().order_by("nombre")
+    serializer_class = EspecialidadSerializer
+    permission_classes = [PetCareRBACPermission]
+
+    def destroy(self, request, *args, **kwargs):
+        obj = self.get_object()
+        obj.activa = False
+        obj.save(update_fields=["activa"])
+        return Response({"detail": f"Especialidad '{obj.nombre}' desactivada.", "id": obj.id, "activa": False})

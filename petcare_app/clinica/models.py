@@ -71,3 +71,15 @@ class Recordatorio(models.Model):
 
     def __str__(self):
         return f"Recordatorio: {self.descripcion} ({self.mascota.nombre})"
+
+# 7. ESPECIALIDAD (Catálogo administrable con desactivación lógica)
+class Especialidad(models.Model):
+    nombre = models.CharField(max_length=100, unique=True)
+    descripcion = models.TextField(blank=True, default="")
+    activa = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["nombre"]
+
+    def __str__(self):
+        return self.nombre

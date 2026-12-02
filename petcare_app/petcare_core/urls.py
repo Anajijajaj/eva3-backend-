@@ -13,6 +13,7 @@ from clinica.views import (
     CitaMedicaViewSet,
     FichaClinicaViewSet,
     RecordatorioViewSet,
+    EspecialidadViewSet,
 )
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
@@ -24,6 +25,7 @@ router.register(r'veterinarios', VeterinarioViewSet)
 router.register(r'citas', CitaMedicaViewSet)
 router.register(r'fichas', FichaClinicaViewSet)
 router.register(r'recordatorios', RecordatorioViewSet)
+router.register(r'especialidades', EspecialidadViewSet)
 
 urlpatterns = [
     path("api/auth/registro/", registro_usuario),

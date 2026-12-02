@@ -1,6 +1,6 @@
 from django.utils import timezone
 from rest_framework import serializers
-from .models import Tutor, Mascota, Veterinario, CitaMedica, FichaClinica, Recordatorio
+from .models import Tutor, Mascota, Veterinario, CitaMedica, FichaClinica, Recordatorio, Especialidad
 from .rbac import get_user_role
 
 
@@ -114,3 +114,9 @@ class RecordatorioSerializer(serializers.ModelSerializer):
     def get_tutor_nombre(self, obj):
         t = obj.mascota.tutor
         return f"{t.nombre} {t.apellido}"
+
+
+class EspecialidadSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Especialidad
+        fields = ["id", "nombre", "descripcion", "activa"]

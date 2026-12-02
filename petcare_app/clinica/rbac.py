@@ -11,6 +11,7 @@ RBAC_MATRIX = {
         "fichasclinicas": ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
         "recordatorios":  ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
         "usuarios":       ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+        "especialidades": ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     },
     "Doctor": {
         "tutores":        ["GET", "OPTIONS"],
@@ -22,6 +23,7 @@ RBAC_MATRIX = {
         "fichasclinicas": ["GET", "POST", "PUT", "PATCH", "OPTIONS"],
         "recordatorios":  ["GET", "POST", "PUT", "PATCH", "OPTIONS"],
         "usuarios":       [],
+        "especialidades": ["GET", "OPTIONS"],
     },
     "Usuario": {
         "tutores":        [],
@@ -33,6 +35,7 @@ RBAC_MATRIX = {
         "fichasclinicas": [],
         "recordatorios":  ["GET", "OPTIONS"],
         "usuarios":       [],
+        "especialidades": ["GET", "OPTIONS"],
     },
 }
 
